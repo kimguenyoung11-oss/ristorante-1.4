@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Takeout Coreano</title><meta name="theme-color" content="#f97316">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/data.js"></script>
+<script defer src="js/cart.js"></script>
+<script defer src="js/ui.js"></script>
+</head><body>
+<header id="app-header" class="sticky"></header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="tag">Solo Asporto</span>
+      <h1>Sapori coreani, pronti da portare via</h1>
+      <p>Ordina su WhatsApp e ritira in 15–20 minuti. Gimbap, Bibimbap, Dakgangjeong, Bulgoghi e specialità di stagione.</p>
+      <div class="controls">
+        <a class="btn primary" href="menu.html">Guarda il Menù</a>
+        <a class="btn ghost" href="checkout.html">Vai al Carrello <span class="badge" data-cart-count>0</span></a>
+      </div>
+      <p class="small" style="margin-top:10px">📍 Via del Madonnone 27 • ⏱ 10:00–15:00, 18:00–21:00</p>
+    </div>
+    <div class="card">
+      <div class="media">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1563245372-f0e7b5a1b6d7?q=80&w=1200&auto=format&fit=crop" alt="Piatti coreani">
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 style="color:var(--accent)">I nostri preferiti</h2>
+    <div class="grid" id="featured"></div>
+  </div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const D = window.SITE_DATA;
+  const box = document.getElementById("featured");
+  (D.menu.slice(0,3)).forEach(m => {
+    const a = document.createElement("a");
+    a.href = "product-"+m.id+".html";
+    a.className = "card";
+    a.innerHTML = "<div class='media'><img loading='lazy' src='"+m.img+"' alt='"+m.name+"'><div class='price-tag'>€ "+m.price.toFixed(2)+"</div></div><div class='body'><strong>"+m.name+"</strong><div class='small'>"+(m.desc||"")+"</div></div>";
+    box.appendChild(a);
+  });
+});
+</script>
+
+<footer id="app-footer" class="footer"></footer>
+</body></html>
